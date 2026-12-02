@@ -14,4 +14,4 @@ Name the Lambda function from your screenshot. Why did Chalice create this funct
 
 **Your answer:**
 
-...
+The Lambda function that answers a request to /books/pg74.txt is book-analyzer-dev. Chalice created that function for the API because every @app.route handler runs in one Lambda, named with the app and the stage, and API Gateway invokes it when someone calls the URL. It did not reuse book-analyzer-dev-analyze_new_book, because that function is the Lab 07 S3 handler: it runs only when a .txt file is uploaded and calls analyze_book, so it is not the handler for HTTP requests.
